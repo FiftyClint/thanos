@@ -58,10 +58,8 @@ export function getPhaseColor(phase: string): string {
       return "bg-red-600";
     case "Re-entry":
       return "bg-slate-600";
-    case "Build 1":
+    case "Build":
       return "bg-purple-600";
-    case "Build 2":
-      return "bg-orange-600";
     default:
       return "bg-gray-600";
   }
@@ -86,11 +84,11 @@ export function getDayFocus(day: number, program?: string): string {
   if (program === 'phase4') {
     const focuses: Record<number, string> = {
       1: "Legs A (Quads) + Biceps",
-      2: "Push A (Chest + Side Delts)",
-      3: "Pull A (Lat Width) + Triceps",
-      4: "Legs B (Posterior + Quads) + Biceps",
+      2: "Push A (Mid Chest + Side Delts)",
+      3: "Pull A (Lats) + Triceps",
+      4: "Legs B (Hamstrings + Quads) + Biceps",
       5: "Push B (Upper Chest + Side Delts)",
-      6: "Pull B (Lat Thickness + Rear Delts) + Triceps",
+      6: "Pull B (Lats + Thickness) + Triceps",
     };
     return focuses[day] || "";
   }
