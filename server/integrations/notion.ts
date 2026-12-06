@@ -33,11 +33,11 @@ const DAY_TYPE: Record<number, string> = {
 /** Phase 4 has its own split; Notion creates these select options on first use. */
 const PHASE4_DAY_TYPE: Record<number, string> = {
   1: "Legs A (Quads) + Biceps",
-  2: "Push A (Chest + Side Delts)",
-  3: "Pull A (Lat Width) + Triceps",
-  4: "Legs B (Posterior + Quads) + Biceps",
+  2: "Push A (Mid Chest + Side Delts)",
+  3: "Pull A (Lats) + Triceps",
+  4: "Legs B (Hamstrings + Quads) + Biceps",
   5: "Push B (Upper Chest + Side Delts)",
-  6: "Pull B (Lat Thickness + Rear Delts) + Triceps",
+  6: "Pull B (Lats + Thickness) + Triceps",
 };
 
 function dayTypeFor(workoutLog: WorkoutLog): string {
