@@ -24,6 +24,37 @@ import { phase3Exercises } from "./phase3";
  * name fallback in server/lib/autofill.ts carries the working weight across.
  */
 
+/**
+ * Eric Janicki demonstration clips, timestamped to where he performs each
+ * movement. Found with Gemini from Clint's 20 reference videos (12/8/2026).
+ */
+const VIDEOS: Record<string, string> = {
+  "Seated Leg Curl": "https://www.youtube.com/watch?v=7AxBFqmKybs&t=254s",
+  "Hack Squat": "https://www.youtube.com/watch?v=RFnPmzFdifA&t=488s",
+  "Leg Press": "https://www.youtube.com/watch?v=RFnPmzFdifA&t=421s",
+  "Leg Extension": "https://www.youtube.com/watch?v=0zAemTJTSGs&t=1533s",
+  "Bar-Supported DB Deficit RDL": "https://www.youtube.com/watch?v=7AxBFqmKybs&t=1521s",
+  "Sissy Hack Squat": "https://www.youtube.com/watch?v=t68Bhgkrgu0&t=12s",
+  "Machine Chest Press": "https://www.youtube.com/watch?v=ycTTCmiSnl4&t=22s",
+  "Mid-Chest Cable Fly": "https://www.youtube.com/watch?v=ycTTCmiSnl4&t=258s",
+  "Bench-Supported Low-to-High Cable Fly": "https://www.youtube.com/watch?v=Rqywpn-Ya98&t=373s",
+  "Seated Upper-Chest Cable Fly (90 deg bench)": "https://www.youtube.com/watch?v=UXg4bUgj7FE&t=685s",
+  "Lying Bench Cable Lateral Raise": "https://www.youtube.com/watch?v=2tUQEn8yD4Q&t=308s",
+  "Single-Arm Behind-Body Cable Lateral Raise": "https://www.youtube.com/watch?v=CyrLobwT2Wg&t=1157s",
+  "Leaning Single-Arm Cable Lateral Raise": "https://www.youtube.com/watch?v=CyrLobwT2Wg&t=240s",
+  "Single-Arm Cross-Body Cable Rear-Delt Fly": "https://www.youtube.com/watch?v=OBEws-PPOQU&t=931s",
+  "Unilateral Reverse Fly (sideways on pec deck)": "https://www.youtube.com/watch?v=CyrLobwT2Wg&t=552s",
+  "1-Arm Cable Lat Pulldown": "https://www.youtube.com/watch?v=9Ik0aDUWFaw&t=233s",
+  "Neutral / Semi-Pronated Pulldown (shoulder-width)": "https://www.youtube.com/watch?v=OBEws-PPOQU&t=512s",
+  "Chest-Supported Low Row (elbow to hip)": "https://www.youtube.com/watch?v=yqBpmnYDk0U&t=213s",
+  "Bench-Supported Cable Pullover": "https://www.youtube.com/watch?v=yqBpmnYDk0U&t=366s",
+  "Incline DB Curl": "https://www.youtube.com/watch?v=brt5bMRTXPc&t=268s",
+  "Bench-Supported Bayesian Cable Curl": "https://www.youtube.com/watch?v=OBEws-PPOQU&t=1256s",
+  "Cable Curl": "https://www.youtube.com/watch?v=7hYaNt3651o&t=1681s",
+  "Bench-Supported Cable Triceps Pushdown": "https://www.youtube.com/watch?v=brt5bMRTXPc&t=425s",
+  "Cable Crunch": "https://www.youtube.com/watch?v=6dAztmzkflk&t=105s",
+};
+
 type Row = Omit<InsertExercise, "program">;
 
 interface Slot {
@@ -79,7 +110,7 @@ function working(day: number, slots: Slot[]): Row[] {
       restSeconds: slot.rest,
       notes: slot.notes ?? "",
       alternate: slot.alternate ?? "",
-      videoUrl: "",
+      videoUrl: VIDEOS[slot.name] ?? "",
       inputType: slot.inputType,
       isSupersetPart: false,
       supersetGroup: null,
